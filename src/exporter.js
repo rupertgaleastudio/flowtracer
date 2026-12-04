@@ -45,7 +45,7 @@ export async function exportVideo(renderer, params, { onProgress, isCancelled })
     const encoder = new VideoEncoder(
     {
         output: (chunk, meta) => muxer.addVideoChunk(chunk, meta),
-        error: (e) => { encError = e; },
+        error: (e) => { encError = e; console.error('Encoder error:', e); },
     });
   encoder.configure(cfg);
 
@@ -87,6 +87,7 @@ export async function exportVideo(renderer, params, { onProgress, isCancelled })
             timestamp: Math.round((f * 1e6) / fps), 
             duration: Math.round(1e6 / fps) 
         });
+        if (encError) { frame.close(); throw encError; }
         encoder.encode(frame, 
             {
                 keyFrame: f % (fps * 2) === 0
