@@ -8,7 +8,7 @@ async function pickCodec(w, h, fps, bitrate)
 {
   for (const codec of CODECS) 
     {
-        const cfg = { codec, width: w, height: h, bitrate, framerate: fps };
+        const cfg = { codec, width: w, height: h, bitrate, framerate: fps, hardwareAcceleration: 'prefer-software' };
         const r = await VideoEncoder.isConfigSupported(cfg);
 
         if (r.supported) return cfg;
